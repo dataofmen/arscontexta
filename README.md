@@ -15,6 +15,8 @@ No templates. No configuration. Just conversation.
 
 ## Installation
 
+### From Marketplace (original)
+
 1. Add the marketplace to Claude Code:
    ```
    /plugin marketplace add agenticnotetaking/arscontexta
@@ -25,18 +27,37 @@ No templates. No configuration. Just conversation.
    /plugin install arscontexta@agenticnotetaking
    ```
 
-3. Restart Claude Code, then run:
+### From This Fork (local)
+
+1. Clone the fork:
+   ```bash
+   git clone https://github.com/dataofmen/arscontexta
+   ```
+
+2. Add the local path as a marketplace source:
+   ```
+   /plugin marketplace add ~/path/to/arscontexta
+   ```
+
+3. Install the plugin:
+   ```
+   /plugin install arscontexta@agenticnotetaking
+   ```
+
+### After Installation (both methods)
+
+4. Restart Claude Code, then run:
    ```
    /arscontexta:setup
    ```
 
-4. Answer 2-4 questions about your domain (~20 minutes -- token-intensive but one-time)
+5. Answer 2-4 questions about your domain (~20 minutes -- token-intensive but one-time)
 
-5. The engine generates your complete knowledge system
+6. The engine generates your complete knowledge system
 
-6. Restart Claude Code again to activate generated hooks and skills
+7. Restart Claude Code again to activate generated hooks and skills
 
-7. Run `/arscontexta:help` to see everything available
+8. Run `/arscontexta:help` to see everything available
 
 ---
 
@@ -263,6 +284,13 @@ Keep qmd MCP configuration and tool preapproval in `.mcp.json`.
 | `ripgrep` (`rg`) | Yes | YAML queries, schema validation |
 | [qmd](https://github.com/tobi/qmd) | Optional | Semantic search |
 
+### Model Compatibility
+
+This fork removes all hardcoded model dependencies. Skills and agents no longer
+specify `model: opus` or `model: sonnet` -- they inherit whatever model is active
+in your Claude Code session. This means the plugin works with any Claude model
+(or any model your session is configured to use) without modification.
+
 ---
 
 ## Project Structure
@@ -314,7 +342,12 @@ arscontexta/
 
 ## Development
 
-Clone this repo and add the marketplace to Claude Code:
+Clone this fork and add the marketplace to Claude Code:
+
+```bash
+git clone https://github.com/dataofmen/arscontexta
+cd arscontexta
+```
 
 ```
 /plugin marketplace add ~/path-to-arscontexta
@@ -332,6 +365,10 @@ Every time you make changes, re-install the plugin:
 /plugin uninstall arscontexta@agenticnotetaking
 /plugin install arscontexta@agenticnotetaking
 ```
+
+> **Note:** This fork removes all `model:` fields from skill definitions.
+> Skills inherit the session model instead of being locked to a specific variant.
+> Do not re-add `model:` fields when contributing new skills.
 
 ### Key Files for Contributors
 
