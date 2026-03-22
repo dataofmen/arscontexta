@@ -16,7 +16,6 @@ description: Combined verification — description quality (cold-read prediction
 user-invocable: true
 allowed-tools: Read, Write, Edit, Grep, Glob, mcp__qmd__vector_search
 context: fork
-model: opus
 generated_from: "arscontexta-{plugin_version}"
 ---
 

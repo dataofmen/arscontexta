@@ -16,7 +16,6 @@ description: Find connections between {vocabulary.note_plural} and update {vocab
 user-invocable: true
 allowed-tools: Read, Write, Edit, Grep, Glob, Bash, mcp__qmd__search, mcp__qmd__vector_search, mcp__qmd__deep_search, mcp__qmd__status
 context: fork
-model: opus
 generated_from: "arscontexta-{plugin_version}"
 ---
 

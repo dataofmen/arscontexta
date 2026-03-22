@@ -16,7 +16,6 @@ description: Schema validation for {vocabulary.note_plural}. Checks against doma
 user-invocable: true
 allowed-tools: Read, Grep, Glob
 context: fork
-model: sonnet
 generated_from: "arscontexta-{plugin_version}"
 ---
 

@@ -16,7 +16,6 @@ description: Challenge system assumptions against accumulated evidence. Triages 
 user-invocable: true
 allowed-tools: Read, Write, Edit, Grep, Glob, Bash, AskUserQuestion
 context: fork
-model: opus
 generated_from: "arscontexta-{plugin_version}"
 ---
 
